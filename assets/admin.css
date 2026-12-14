@@ -1,0 +1,6 @@
+#ccip-app{max-width:100%}
+.ccip-admin-card-fixed,.ccip-ippanel-disabled{display:grid;grid-template-columns:repeat(2,minmax(190px,320px));gap:14px;max-width:780px;margin:10px 0}
+.ccip-admin-card-fixed label,.ccip-ippanel-disabled label{display:flex;flex-direction:column;gap:5px;font-weight:500}
+.ccip-admin-card-fixed input,.ccip-admin-card-fixed select,.ccip-ippanel-disabled input{width:100%;max-width:100%;box-sizing:border-box;min-height:38px}
+.ccip-ippanel-disabled{opacity:.65}
+@media(max-width:650px){.ccip-admin-card-fixed,.ccip-ippanel-disabled{grid-template-columns:1fr}}

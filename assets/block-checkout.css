@@ -1,0 +1,11 @@
+/* Styling limited to payment-method content in WooCommerce Checkout Block. */
+#ccip-app.ccip-block-form {width:100%;max-width:100%;padding:8px 0}
+#ccip-app.ccip-block-form .ccip-cards {justify-content:flex-start}
+#ccip-app.ccip-block-form .ccip-card {flex:0 1 300px;max-width:300px}
+#ccip-app.ccip-block-form .ccip-card-face {min-height:188px}
+#ccip-app.ccip-block-form .ccip-form-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#ccip-app.ccip-block-form .ccip-control {min-width:0}
+#ccip-app.ccip-block-form .ccip-control label {display:block;margin-bottom:8px;font-weight:600}
+#ccip-app.ccip-block-form input[type=file],#ccip-app.ccip-block-form input[type=tel] {width:100%;max-width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px}
+#ccip-app.ccip-block-form .ccip-control small {display:block;margin-top:6px;font-size:12px;line-height:1.5}
+@media(max-width:680px){#ccip-app.ccip-block-form .ccip-form-grid{grid-template-columns:1fr}}

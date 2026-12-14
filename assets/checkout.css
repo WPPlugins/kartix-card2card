@@ -1,0 +1,286 @@
+#ccip-app,
+#ccip-app *{box-sizing:border-box}
+#payment #ccip-app{direction:rtl;text-align:right;font-family:inherit;color:#28334d;width:100%;max-width:100%}
+#ccip-app .ccip-cards{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:16px;margin:18px 0 12px;width:100%;max-width:100%}
+#ccip-app .ccip-card{display:block;position:relative;cursor:pointer;margin:0;flex:0 1 300px;max-width:300px;width:100%}
+#ccip-app .ccip-card input{position:absolute;right:8px;top:8px;width:1px;height:1px;opacity:0}
+#ccip-app .ccip-card-face{display:flex;flex-direction:column;position:relative;overflow:hidden;width:100%;height:188px;padding:14px;border-radius:16px;border:0;box-shadow:0 8px 22px rgba(18,46,83,.10);background:#f6f7fa no-repeat center center;background-size:100% 100%;transition:transform .15s ease,box-shadow .15s ease}
+#ccip-app .ccip-card.selected .ccip-card-face,
+#ccip-app .ccip-card input:focus-visible + .ccip-card-face{outline:3px solid #e0a542;outline-offset:2px;transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.17)}
+#ccip-app .ccip-card-topline,
+#ccip-app .ccip-card-head,
+#ccip-app .ccip-check{display:none}
+#ccip-app .ccip-card-number{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 28px);margin:0;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:24px;font-weight:800;line-height:1;letter-spacing:1.5px;white-space:nowrap;direction:ltr;z-index:2}
+#ccip-app .ccip-card-iban{margin-top:auto;display:flex;flex-direction:column;gap:3px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(2px);z-index:2}
+#ccip-app .ccip-card-iban small{font-size:10px;line-height:1.2;opacity:.8}
+#ccip-app .ccip-card-iban b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;font-weight:600;line-height:1.35;letter-spacing:.2px;direction:ltr;text-align:left}
+#ccip-app .ccip-card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px;z-index:2;min-height:30px}
+#ccip-app .ccip-card-holder{font-size:13px;font-weight:700;line-height:30px;text-align:right;white-space:nowrap;order:1;flex:0 0 auto}
+#ccip-app .ccip-card-actions{display:flex;align-items:center;gap:6px;order:2;flex:0 0 auto}
+#ccip-app .ccip-mini-btn{border:0;background:#435dbe;color:#fff;border-radius:7px;padding:0 8px;height:28px;min-height:28px;font-size:10px;font-weight:700;line-height:28px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(31,48,122,.18);display:inline-flex;align-items:center;justify-content:center}
+#ccip-app .ccip-mini-btn:hover{background:#334fae}
+#ccip-app .ccip-mini-btn.is-copied{background:#1fa55b !important;color:#fff}
+#ccip-app .ccip-hint{font-size:12px;color:#68738a;margin:6px 0 12px}
+#ccip-app .ccip-control{display:block;margin-top:0;width:100%}
+#ccip-app .ccip-form-grid{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;width:100%}
+#ccip-app .ccip-form-grid > .ccip-control{flex:1 1 320px;min-width:260px}
+#ccip-app .ccip-control label{display:block;font-weight:700;margin-bottom:7px}
+#ccip-app .ccip-control label b{color:#bd334b}
+#ccip-app .ccip-control input[type="tel"],
+#ccip-app .ccip-control input[type="text"],
+#ccip-app .ccip-control input[type="file"]{width:100%;max-width:100%;background:#fff;padding:12px 14px;border:1px solid #d4d9e5;border-radius:10px}
+#ccip-app .ccip-control small{display:block;margin-top:6px;color:#7b8293}
+#ccip-app .ccip-phone-row{display:flex;gap:12px;align-items:center;flex-wrap:nowrap}
+#ccip-app #ccip-phone{flex:1 1 auto;min-width:0;max-width:280px}
+#ccip-app #ccip-send{flex:0 0 auto;height:46px;padding:0 16px}
+#ccip-app .ccip-send-msg{display:block;margin-top:10px;min-height:20px}
+#ccip-app #ccip-send,
+#ccip-app #ccip-verify{background:#435dbe;color:#fff;border:0;border-radius:9px;cursor:pointer;white-space:nowrap}
+#ccip-app #ccip-verify{padding:11px 15px;height:46px}
+#ccip-app button:disabled{opacity:.55;cursor:not-allowed}
+#ccip-app .ccip-code-wrap{margin-top:16px;padding:16px;border:1px solid #e6e9f2;border-radius:14px;background:#f8faff;width:100%}
+#ccip-app .ccip-code-wrap.is-hidden{display:none}
+#ccip-app .ccip-code-wrap.is-verified{border-color:#9fd3b2;background:#f3fff8}
+#ccip-app .ccip-code-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#ccip-app #ccip-code{width:100%;max-width:320px;text-align:center;font-size:22px;letter-spacing:10px;font-weight:800;direction:ltr;padding:14px 16px;border:1px solid #ccd5e7;border-radius:12px;background:#fff}
+#ccip-app .ccip-otp-off-note{background:#f7f7fb;padding:10px 12px;border-radius:8px}
+#ccip-app .ccip-disclaimer{padding:10px;background:#fff8e8;border-right:3px solid #d5a03b;color:#6a5b40;font-size:12px;margin-top:18px}
+
+#ccip-app .ccip-bank-saman .ccip-card-number{color:#0d5d92}
+#ccip-app .ccip-bank-mellat .ccip-card-number{color:#b12631}
+#ccip-app .ccip-bank-pasargad .ccip-card-number{color:#222}
+#ccip-app .ccip-bank-dey .ccip-card-number{color:#0091ae}
+#ccip-app .ccip-bank-melli .ccip-card-number{color:#111}
+#ccip-app .ccip-bank-tejarat .ccip-card-number{color:#a82431}
+#ccip-app .ccip-bank-saderat .ccip-card-number{color:#2558b2}
+#ccip-app .ccip-bank-keshavarzi .ccip-card-number{color:#33461e}
+#ccip-app .ccip-bank-shahr .ccip-card-number{color:#d22f2f}
+#ccip-app .ccip-bank-sarmayeh .ccip-card-number{color:#334b99}
+#ccip-app .ccip-bank-postbank .ccip-card-number{color:#9b4946}
+#ccip-app .ccip-bank-maskan .ccip-card-number{color:#e25822}
+#ccip-app .ccip-bank-mehriran .ccip-card-number{color:#156a45}
+#ccip-app .ccip-bank-sepah .ccip-card-number{color:#5c479b}
+#ccip-app .ccip-bank-parsian .ccip-card-number{color:#233f79}
+#ccip-app .ccip-bank-hekmat .ccip-card-number{color:#1867c8}
+#ccip-app .ccip-bank-eghtesad .ccip-card-number{color:#ac1c75}
+#ccip-app .ccip-bank-iran_zamin .ccip-card-number{color:#234a83}
+#ccip-app .ccip-bank-taavon .ccip-card-number{color:#764c9f}
+#ccip-app .ccip-bank-sina .ccip-card-number{color:#cb8c22}
+#ccip-app .ccip-bank-gardeshgari .ccip-card-number{color:#9a1d2d}
+#ccip-app .ccip-bank-refah .ccip-card-number{color:#972f86}
+#ccip-app .ccip-bank-sanatmadan .ccip-card-number{color:#30469b}
+#ccip-app .ccip-bank-custom .ccip-card-face{background:linear-gradient(120deg,#f7f9fc,#e9eef6 60%,#f7f8fb)}
+
+@media (max-width: 767px){
+  #ccip-app .ccip-cards{gap:14px}
+  #ccip-app .ccip-card{flex-basis:100%;max-width:320px}
+  #ccip-app .ccip-card-face{height:196px}
+  #ccip-app .ccip-card-number{font-size:22px;letter-spacing:1px}
+  #ccip-app .ccip-card-footer{align-items:flex-start;flex-direction:column;gap:8px}
+  #ccip-app .ccip-card-holder{width:100%}
+  #ccip-app .ccip-card-actions{width:100%;justify-content:flex-start;flex-wrap:wrap}
+  #ccip-app .ccip-form-grid > .ccip-control{min-width:100%}
+  #ccip-app .ccip-phone-row,
+  #ccip-app .ccip-code-row{flex-wrap:wrap}
+  #ccip-app #ccip-phone,
+  #ccip-app #ccip-code{max-width:100%}
+}
+
+/* v1.6.4: stable, non-overlapping positions INSIDE the 300x188 card. */
+#ccip-app .ccip-card-face {
+  position: relative;
+  display: block;
+  height: 188px;
+  min-height: 188px;
+  padding: 0;
+  overflow: hidden;
+}
+#ccip-app .ccip-card-number {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  width: calc(100% - 24px);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.15;
+  white-space: nowrap;
+  z-index: 2;
+}
+#ccip-app .ccip-card-iban {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 38px;
+  width: auto;
+  height: 26px;
+  min-height: 0;
+  margin: 0;
+  padding: 3px 8px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  z-index: 2;
+}
+#ccip-app .ccip-card-iban small {font-size: 9px; line-height: 1; margin: 0; flex: 0 0 auto;}
+#ccip-app .ccip-card-iban b {
+  font-size: 8px;
+  line-height: 1.1;
+  margin: 0;
+  text-align: left;
+  white-space: nowrap;
+  letter-spacing: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+#ccip-app .ccip-card-footer {
+  position: absolute;
+  right: 12px;
+  left: 12px;
+  bottom: 9px;
+  height: 22px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  z-index: 3;
+}
+#ccip-app .ccip-card-holder {
+  order: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  font-size: 11px;
+  line-height: 22px;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#ccip-app .ccip-card-actions {
+  order: 2;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  width: auto;
+  gap: 4px;
+}
+#ccip-app .ccip-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 5px;
+  height: 21px;
+  min-height: 21px;
+  border: 0;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  background: #435dbe;
+  color: white;
+  box-shadow: none;
+}
+#ccip-app .ccip-mini-btn.is-copied,
+#ccip-app .ccip-mini-btn.is-copied:hover { background: #148c49 !important; color: white !important; }
+@media (max-width: 767px) {
+  #ccip-app .ccip-card-face {height: 188px; min-height: 188px;}
+  #ccip-app .ccip-card-number {font-size: 22px; top: 51%;}
+  #ccip-app .ccip-card-footer {flex-direction: row; align-items: center; gap: 5px;}
+  #ccip-app .ccip-card-holder {width: auto; font-size: 11px;}
+  #ccip-app .ccip-card-actions {width: auto; flex-wrap: nowrap;}
+}
+
+/* v1.6.5: align phone and SMS button without affecting checkout layout */
+#payment #ccip-app .ccip-phone-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 280px) max-content !important;
+  align-items: stretch !important;
+  justify-content: start !important;
+  gap: 12px !important;
+  width: 100%;
+  direction: rtl;
+}
+#payment #ccip-app .ccip-phone-row > #ccip-phone,
+#payment #ccip-app .ccip-phone-row > #ccip-send {
+  display: block !important;
+  box-sizing: border-box !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  margin: 0 !important;
+  align-self: stretch !important;
+  vertical-align: middle !important;
+}
+#payment #ccip-app .ccip-phone-row > #ccip-phone {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 14px !important;
+  line-height: normal !important;
+}
+#payment #ccip-app .ccip-phone-row > #ccip-send {
+  width: auto !important;
+  padding: 0 14px !important;
+  line-height: 48px !important;
+  white-space: nowrap;
+}
+@media (max-width: 440px) {
+  #payment #ccip-app .ccip-phone-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* v1.7: compact OTP input centered in the verification box */
+#payment #ccip-app .ccip-code-wrap {text-align:center;}
+#payment #ccip-app .ccip-code-wrap > label {text-align:center;}
+#payment #ccip-app .ccip-code-row {display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;}
+#payment #ccip-app #ccip-code {
+  width:156px !important;max-width:156px !important;flex:0 0 156px;
+  height:48px;min-height:48px;margin:0;padding:7px 12px;
+  text-align:center;font-size:21px;letter-spacing:5px;direction:ltr;
+}
+#payment #ccip-app #ccip-verify {height:48px;min-height:48px;margin:0;}
+#payment #ccip-app #ccip-verify-msg {display:block;text-align:center;margin-top:10px;}
+@media (max-width:480px) {
+  #payment #ccip-app .ccip-code-row {flex-wrap:nowrap;gap:8px;}
+  #payment #ccip-app #ccip-code {width:140px !important;max-width:140px !important;flex:0 0 140px;}
+}
+
+#ccip-app .ccip-card-actions,#ccip-app .ccip-mini-btn{display:none!important}
+
+#payment #ccip-app.ccip-lang-en{direction:ltr;text-align:left}
+#payment #ccip-app.ccip-lang-en .ccip-control label{text-align:left}
+
+/* v2.0.1: direct click-to-copy; all upsell messaging remains admin-only. */
+#ccip-app .ccip-card-face{cursor:copy}
+#ccip-app .ccip-card-iban{cursor:copy}
+#ccip-app .ccip-card-iban b,#ccip-app.ccip-block-form .ccip-card-iban b{
+ font-size:13px!important;font-weight:700!important;letter-spacing:0!important;
+ line-height:1.45!important;overflow-wrap:anywhere!important;white-space:normal!important;
+}
+#ccip-app .ccip-copy-feedback{min-height:18px;text-align:center;color:#16864b;font-size:12px;margin:5px 0 9px;}
+#ccip-app.ccip-block-form .ccip-card-face:focus-visible,#ccip-app.ccip-block-form .ccip-card-iban:focus-visible{outline:2px solid #2263bb;outline-offset:2px}
+
+/* GPL-compatible original gradient backgrounds: no third-party logos or card assets bundled. */
+#ccip-app .ccip-card-face {background-image:linear-gradient(135deg,#dce8f7,#f6faff);}
+#ccip-app .ccip-bank-saman .ccip-card-face {background-image:linear-gradient(135deg,#c8e8f5,#f5fdff);}
+#ccip-app .ccip-bank-mellat .ccip-card-face {background-image:linear-gradient(135deg,#fbd2d5,#fff7f7);}
+#ccip-app .ccip-bank-sarmayeh .ccip-card-face {background-image:linear-gradient(135deg,#e1e2ef,#fafaff);}
+#ccip-app .ccip-bank-melli .ccip-card-face {background-image:linear-gradient(135deg,#f2eadb,#fdfcf8);}

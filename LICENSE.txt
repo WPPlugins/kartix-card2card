@@ -1,0 +1,5 @@
+CardtoCard is licensed under the GNU General Public License version 2 or (at your option) any later version.
+
+The complete text is available at https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+Copyright (c) 2026 Meysam Alian Nezhadi.
